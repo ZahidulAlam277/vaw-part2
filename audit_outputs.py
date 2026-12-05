@@ -77,16 +77,27 @@ def collect_references():
         try:
             text = path.read_text(encoding="utf-8")
             # Figure references: save_fig(anything, "name") or save_fig(anything, f"name{var}")
+            # Handle both regular quotes and JSON-escaped quotes (\") in notebooks
             for m in re.finditer(r'save_fig\([^,]+,\s*["\'](\d{2}_[a-zA-Z0-9_]+)["\']', text):
                 refs.add(m.group(1))
+            for m in re.finditer(r'save_fig\([^,]+,\s*\\"(\d{2}_[a-zA-Z0-9_]+)\\"', text):
+                refs.add(m.group(1))
             for m in re.finditer(r'save_fig\([^,]+,\s*f["\'](\d{2}_[a-zA-Z0-9_]+)', text):
+                refs.add(m.group(1))
+            for m in re.finditer(r'save_fig\([^,]+,\s*f\\"(\d{2}_[a-zA-Z0-9_]+)', text):
                 refs.add(m.group(1))
             # Table references
             for m in re.finditer(r'TAB\s*/\s*["\']([a-zA-Z0-9_]+(?:\.csv|\.json))["\']', text):
                 refs.add(m.group(1).replace('.csv', '').replace('.json', ''))
+            for m in re.finditer(r'TAB\s*/\s*\\"([a-zA-Z0-9_]+(?:\.csv|\.json))\\"', text):
+                refs.add(m.group(1).replace('.csv', '').replace('.json', ''))
             for m in re.finditer(r'read_csv\([^)]*["\']([a-zA-Z0-9_]+(?:\.csv))["\']', text):
                 refs.add(m.group(1).replace('.csv', ''))
+            for m in re.finditer(r'read_csv\([^)]*\\"([a-zA-Z0-9_]+(?:\.csv))\\"', text):
+                refs.add(m.group(1).replace('.csv', ''))
             for m in re.finditer(r'json\.load\([^)]*["\']([a-zA-Z0-9_]+(?:\.json))["\']', text):
+                refs.add(m.group(1).replace('.json', ''))
+            for m in re.finditer(r'json\.load\([^)]*\\"([a-zA-Z0-9_]+(?:\.json))\\"', text):
                 refs.add(m.group(1).replace('.json', ''))
         except Exception as e:
             print(f"Warning: could not read {path}: {e}", file=sys.stderr)

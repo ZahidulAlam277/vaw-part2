@@ -182,6 +182,31 @@ def leave_one_region_out(regions, sets, X_df, y, kind="rf", params=None,
     return pd.DataFrame(rows)
 
 
+def paired_country_bootstrap(oof_a, oof_b, y, n_boot=N_BOOT_COUNTRY, seed=SEED):
+    """Paired country-bootstrap CI for the difference in OOF R2 between two models/sets.
+
+    oof_a, oof_b: arrays of OOF predictions (can be averaged over repeats or per-repeat matrix)
+    y: true target values
+    Returns (point_estimate, ci_low, ci_high) for delta_R2 = R2_a - R2_b.
+    """
+    y = np.asarray(y, dtype=float)
+    O_a = np.atleast_2d(np.asarray(oof_a, dtype=float))
+    O_b = np.atleast_2d(np.asarray(oof_b, dtype=float))
+
+    # Point estimate: mean R2 over repeats
+    r2_a = np.array([r2_score(y, o) for o in O_a]).mean()
+    r2_b = np.array([r2_score(y, o) for o in O_b]).mean()
+    pt = r2_a - r2_b
+
+    # Bootstrap draws using the same country resampling for both (paired)
+    counts = boot_counts(len(y), n_boot, seed)
+    draws_a = boot_r2_draws(O_a, y, counts)
+    draws_b = boot_r2_draws(O_b, y, counts)
+    delta_draws = draws_a - draws_b
+    lo, hi = ci95(delta_draws)
+    return pt, lo, hi
+
+
 # kept for backward compatibility with any older notebooks
 def loocv_r2(kind, X, y, params=None):
     """LeaveOneOut CV R2 (cross-check only)."""
