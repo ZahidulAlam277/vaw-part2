@@ -1,0 +1,38 @@
+{
+ "model": "rf_nested",
+ "feature_set": "pruned",
+ "features": [
+  "e_q287",
+  "e_q288",
+  "e_q50",
+  "gini",
+  "log_gdp",
+  "r_q164",
+  "r_q173",
+  "p_q189",
+  "p_q28",
+  "p_q31",
+  "p_q32",
+  "j_q71",
+  "trust_index"
+ ],
+ "fixed_rf": {
+  "n_estimators": 500,
+  "max_depth": 3,
+  "min_samples_leaf": 3,
+  "max_features": 0.5
+ },
+ "modal_nested_rf_params": {
+  "max_depth": 4.0,
+  "min_samples_leaf": 3.0,
+  "learning_rate": NaN,
+  "n_estimators": NaN,
+  "reg_lambda": NaN,
+  "subsample": NaN
+ },
+ "seed": 42,
+ "n_repeats": 50,
+ "repeated_fixed_rf_combined_R2_mean": 0.375576,
+ "permutation_p": 0.000999000999000999,
+ "loocv_R2_fixed_rf": 0.4102
+}

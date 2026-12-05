@@ -1,0 +1,23 @@
+feature,cluster,in_full,in_pruned,action,reason
+e_q287,1,True,True,kept,
+e_q288,2,True,True,kept,
+e_q50,14,True,True,kept,
+gini,3,True,True,kept,
+log_gdp,7,True,True,kept,
+r_q164,5,True,True,kept,
+r_q171,4,True,False,dropped_cluster,cluster 4 at |rho|>0.85; kept religiosity_index
+r_q172,4,True,False,dropped_cluster,cluster 4 at |rho|>0.85; kept religiosity_index
+r_q173,6,True,True,kept,
+p_q189,11,True,True,kept,
+p_q28,8,True,True,kept,
+p_q29,9,True,False,dropped_cluster,cluster 9 at |rho|>0.85; kept p_q31
+p_q30,10,True,False,dropped_vif,VIF=16.0 >= 10 (iterative rule)
+p_q31,9,True,True,kept,
+p_q32,15,True,True,kept,
+p_q33,9,True,False,dropped_cluster,cluster 9 at |rho|>0.85; kept p_q31
+j_q69,12,True,False,dropped_cluster,cluster 12 at |rho|>0.85; kept trust_index
+j_q70,12,True,False,dropped_cluster,cluster 12 at |rho|>0.85; kept trust_index
+j_q71,13,True,True,kept,
+religiosity_index,4,False,False,dropped_vif,VIF=34.3 >= 10 (iterative rule)
+patriarchy_index,9,False,False,dropped_cluster,cluster 9 at |rho|>0.85; kept p_q31
+trust_index,12,False,True,kept,

@@ -1,0 +1,131 @@
+{
+ "full": [
+  "e_q287",
+  "e_q288",
+  "e_q50",
+  "gini",
+  "j_q69",
+  "j_q70",
+  "j_q71",
+  "log_gdp",
+  "p_q189",
+  "p_q28",
+  "p_q29",
+  "p_q30",
+  "p_q31",
+  "p_q32",
+  "p_q33",
+  "r_q164",
+  "r_q171",
+  "r_q172",
+  "r_q173"
+ ],
+ "pruned": [
+  "e_q287",
+  "e_q288",
+  "e_q50",
+  "gini",
+  "j_q71",
+  "log_gdp",
+  "p_q189",
+  "p_q28",
+  "p_q31",
+  "p_q32",
+  "r_q164",
+  "r_q173",
+  "trust_index"
+ ],
+ "groups": {
+  "e_q287": "E",
+  "e_q288": "E",
+  "e_q50": "E",
+  "gini": "E",
+  "j_q69": "J",
+  "j_q70": "J",
+  "j_q71": "J",
+  "log_gdp": "E",
+  "p_q189": "P",
+  "p_q28": "P",
+  "p_q29": "P",
+  "p_q30": "P",
+  "p_q31": "P",
+  "p_q32": "P",
+  "p_q33": "P",
+  "r_q164": "R",
+  "r_q171": "R",
+  "r_q172": "R",
+  "r_q173": "R",
+  "trust_index": "J"
+ },
+ "prune_log": [
+  {
+   "feature": "r_q171",
+   "cluster": 4,
+   "action": "dropped_cluster",
+   "reason": "cluster 4 at |rho|>0.85; kept religiosity_index",
+   "cluster_members": "r_q171; r_q172; religiosity_index"
+  },
+  {
+   "feature": "r_q172",
+   "cluster": 4,
+   "action": "dropped_cluster",
+   "reason": "cluster 4 at |rho|>0.85; kept religiosity_index",
+   "cluster_members": "r_q171; r_q172; religiosity_index"
+  },
+  {
+   "feature": "p_q29",
+   "cluster": 9,
+   "action": "dropped_cluster",
+   "reason": "cluster 9 at |rho|>0.85; kept p_q31",
+   "cluster_members": "p_q29; p_q31; p_q33; patriarchy_index"
+  },
+  {
+   "feature": "p_q33",
+   "cluster": 9,
+   "action": "dropped_cluster",
+   "reason": "cluster 9 at |rho|>0.85; kept p_q31",
+   "cluster_members": "p_q29; p_q31; p_q33; patriarchy_index"
+  },
+  {
+   "feature": "patriarchy_index",
+   "cluster": 9,
+   "action": "dropped_cluster",
+   "reason": "cluster 9 at |rho|>0.85; kept p_q31",
+   "cluster_members": "p_q29; p_q31; p_q33; patriarchy_index"
+  },
+  {
+   "feature": "j_q69",
+   "cluster": 12,
+   "action": "dropped_cluster",
+   "reason": "cluster 12 at |rho|>0.85; kept trust_index",
+   "cluster_members": "j_q69; j_q70; trust_index"
+  },
+  {
+   "feature": "j_q70",
+   "cluster": 12,
+   "action": "dropped_cluster",
+   "reason": "cluster 12 at |rho|>0.85; kept trust_index",
+   "cluster_members": "j_q69; j_q70; trust_index"
+  },
+  {
+   "feature": "religiosity_index",
+   "cluster": NaN,
+   "action": "dropped_vif",
+   "reason": "VIF=34.3 >= 10 (iterative rule)",
+   "cluster_members": ""
+  },
+  {
+   "feature": "p_q30",
+   "cluster": NaN,
+   "action": "dropped_vif",
+   "reason": "VIF=16.0 >= 10 (iterative rule)",
+   "cluster_members": ""
+  }
+ ],
+ "alphas": {
+  "religiosity_index": 0.7796461471842797,
+  "patriarchy_index": 0.6559314293464208,
+  "trust_index": 0.7775004128766101,
+  "violence_index": 0.5765921633455822
+ }
+}

@@ -1,0 +1,52 @@
+iso,Country,Region,n_resp,n_years,missing_E_features
+AND,Andorra,Europe,1004,4,"log_gdp, gini"
+ARG,Argentina,Americas,1003,9,none
+ARM,Armenia,Asia,1223,8,none
+BOL,Bolivia (Plurinational State of),Americas,2067,8,none
+BRA,Brazil,Americas,1762,9,none
+CHL,Chile,Americas,1000,8,none
+CHN,China,Asia,3036,3,none
+COL,Colombia,Americas,1520,8,none
+CYP,Cyprus,Asia,1000,9,none
+CZE,Czechia,Europe,1200,9,none
+DEU,Germany,Europe,1528,9,none
+ECU,Ecuador,Americas,1200,9,none
+GBR,United Kingdom (England and Wales),Europe,2609,7,e_q287
+GRC,Greece,Europe,1200,9,none
+GTM,Guatemala,Americas,1229,9,none
+HKG,"China, Hong Kong Special Administrative Region",Asia,2075,7,gini
+IDN,Indonesia,Asia,3200,7,none
+JOR,Jordan,Asia,1203,4,gini
+JPN,Japan,Asia,1353,6,none
+KAZ,Kazakhstan,Asia,1276,1,none
+KEN,Kenya,Africa,1266,9,none
+KGZ,Kyrgyzstan,Asia,1200,5,none
+LBN,Lebanon,Asia,1200,8,none
+MAC,"China, Macao Special Administrative Region",Asia,1023,8,gini
+MAR,Morocco,Africa,1200,7,none
+MDV,Maldives,Asia,1039,2,none
+MEX,Mexico,Americas,1741,9,none
+MMR,Myanmar,Asia,1200,7,none
+MNG,Mongolia,Asia,1638,9,none
+MYS,Malaysia,Asia,1313,5,none
+NIC,Nicaragua,Americas,1200,4,none
+NIR,United Kingdom (Northern Ireland),Europe,447,8,"log_gdp, gini, e_q287"
+NLD,Netherlands (Kingdom of the),Europe,2145,9,none
+NZL,New Zealand,Oceania,1057,8,gini
+PAK,Pakistan,Asia,1995,9,none
+PER,Peru,Americas,1400,7,none
+PHL,Philippines,Asia,1200,5,none
+PRI,Puerto Rico,Americas,1127,7,gini
+ROU,Romania,Europe,1257,9,none
+RUS,Russian Federation,Europe,1810,5,none
+SGP,Singapore,Asia,2012,9,gini
+SRB,Serbia,Europe,1046,9,none
+SVK,Slovakia,Europe,1200,9,gini
+THA,Thailand,Asia,1500,8,none
+TJK,Tajikistan,Asia,1200,1,none
+UKR,Ukraine,Europe,1289,4,none
+URY,Uruguay,Americas,1000,9,none
+USA,United States of America,Americas,2596,8,none
+UZB,Uzbekistan,Asia,1250,6,gini
+VEN,Venezuela (Bolivarian Republic of),Americas,1190,3,"log_gdp, gini"
+ZWE,Zimbabwe,Africa,1215,2,none
