@@ -18,25 +18,56 @@ TABLES = ROOT / "tables"
 NOTEBOOKS = ROOT / "notebooks"
 SRC = ROOT / "src"
 ARCHIVE = ROOT / "archive"
-MANIFEST = ROOT / "MANIFEST"
 
-
-def load_manifest():
-    """Parse MANIFEST file: returns list of (folder, pattern, description)."""
-    patterns = []
-    if not MANIFEST.exists():
-        print(f"WARNING: {MANIFEST} not found", file=sys.stderr)
-        return patterns
-    for line in MANIFEST.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        parts = line.split(maxsplit=2)
-        if len(parts) >= 2:
-            folder, pattern = parts[0], parts[1]
-            desc = parts[2] if len(parts) > 2 else ""
-            patterns.append((folder, pattern, desc))
-    return patterns
+# MANIFEST patterns embedded directly (single source of truth)
+# Each entry: (folder, pattern, description)
+MANIFEST_PATTERNS = [
+    # Figures - static names from notebooks
+    ("figures", "02_target_distribution.png", "02: rate histograms"),
+    ("figures", "02_top_bottom10.png", "02: top/bottom 10 bars"),
+    ("figures", "04_data_flow.png", "04: data flow diagram"),
+    ("figures", "05_missingness_heatmap.png", "05: missingness heatmap"),
+    ("figures", "05_y_distribution.png", "05: Y distributions"),
+    ("figures", "05_feature_distributions.png", "05: feature distributions"),
+    ("figures", "05_scatter_top_features.png", "05: top-6 scatter vs log Y"),
+    ("figures", "05_boxplots_region.png", "05: region boxplots"),
+    ("figures", "05_correlation_heatmap.png", "05: feature correlation heatmap"),
+    ("figures", "06_model_comparison.png", "06: model comparison bar chart"),
+    ("figures", "06_pred_vs_actual.png", "06: predicted vs actual + residuals"),
+    ("figures", "06_hypothesis_test.png", "06: hypothesis test bar chart"),
+    ("figures", "06_permutation_test.png", "06: permutation test histogram"),
+    ("figures", "07_shap_beeswarm.png", "07: SHAP beeswarm"),
+    ("figures", "07_shap_bar.png", "07: SHAP mean|SHAP| bar"),
+    ("figures", "07_shap_group_shares.png", "07: SHAP group shares with CI"),
+    ("figures", "08_robustness.png", "08: robustness variants"),
+    ("figures", "08_loco_influence.png", "08: leave-one-country-out influence"),
+    # Figures - dynamic patterns from notebook 07 (wildcards)
+    ("figures", "07_shap_dep_*.png", "07: SHAP dependence plots (dynamic, top 5 features)"),
+    ("figures", "07_waterfall_*.png", "07: SHAP waterfall plots (dynamic, 4 countries)"),
+    # Tables - static names from notebooks
+    ("tables", "model_comparison.csv", "06: model comparison results"),
+    ("tables", "chosen_params.csv", "06: nested CV chosen parameters"),
+    ("tables", "hypothesis_feature_sets.csv", "06: hypothesis test feature sets"),
+    ("tables", "oof_predictions.csv", "06: out-of-fold predictions"),
+    ("tables", "best_config.json", "06: best model config"),
+    ("tables", "feature_pruning.csv", "05: feature pruning decisions"),
+    ("tables", "merged_countries.csv", "04: merged countries summary"),
+    ("tables", "loc_influence_eda.csv", "05: leave-one-country-out influence (EDA)"),
+    ("tables", "shap_group_shares.csv", "07: SHAP group shares"),
+    ("tables", "shap_grouped_permutation.csv", "07: grouped permutation importance"),
+    ("tables", "shap_direction.csv", "07: SHAP direction table"),
+    ("tables", "robustness.csv", "08: robustness variants"),
+    ("tables", "loco_influence.csv", "08: leave-one-country-out influence"),
+    ("tables", "loro_cv.csv", "08: leave-one-region-out CV"),
+    # Data - interim
+    ("data/interim", "unodc_country.csv", "02: cleaned UNODC country table"),
+    ("data/interim", "wvs_country_features.csv", "03: WVS country features"),
+    ("data/interim", "index_alphas.csv", "05: Cronbach alphas for indices"),
+    ("data/interim", "item_total_corr.csv", "05: item-total correlations"),
+    # Data - processed
+    ("data/processed", "model_table.csv", "04: merged analysis table"),
+    ("data/processed", "feature_set.json", "05: feature sets (full + pruned)"),
+]
 
 
 def collect_references():
@@ -74,7 +105,6 @@ def matches_manifest(rel_path, manifest_patterns):
 
 def find_orphans():
     """Return list of orphan files (Path, relative_name) - files not matching MANIFEST."""
-    manifest_patterns = load_manifest()
     orphans = []
 
     for folder in (FIGURES, TABLES):
@@ -84,7 +114,7 @@ def find_orphans():
             if not f.is_file():
                 continue
             rel = f.relative_to(ROOT)
-            if not matches_manifest(rel, manifest_patterns):
+            if not matches_manifest(rel, MANIFEST_PATTERNS):
                 orphans.append((f, rel))
     return orphans
 
@@ -92,10 +122,9 @@ def find_orphans():
 def check_reference_warnings():
     """Scan references and warn about files in MANIFEST not referenced (optional)."""
     refs = collect_references()
-    manifest_patterns = load_manifest()
     warnings = []
 
-    for m_folder, m_pattern, m_desc in manifest_patterns:
+    for m_folder, m_pattern, m_desc in MANIFEST_PATTERNS:
         # Expand wildcards to check actual files
         folder_path = ROOT / m_folder
         if not folder_path.exists():
