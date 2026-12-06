@@ -17,7 +17,9 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from vaw_pipeline import (EXCLUDE_CODES, INTERIM, UK_MAP, WINDOW_MAIN,
-                          load_unodc, phase_summary, save_fig, target_filter)
+                          load_unodc, phase_summary, save_fig, target_filter,
+                          clear_outputs)
+clear_outputs("02")
 
 pd.set_option("display.width", 160)"""),
 
@@ -35,7 +37,7 @@ tgt["Iso3_code"] = tgt["Iso3_code"].replace(UK_MAP)
 tgt = tgt[~tgt["Iso3_code"].isin(EXCLUDE_CODES)]
 print("after mapping, countries:", tgt["Iso3_code"].nunique())
 print("GBR + NIR present:", {"GBR", "NIR"} <= set(tgt["Iso3_code"].unique()))
-assert not tgt["Iso3_code"].str.contains("_").any(), "negative/sub codes remain"""),
+assert not tgt["Iso3_code"].str.contains("_").any(), "negative/sub codes remain\""""),
 
 ("md", """## 2.3 Restrict to the primary window"""),
 

@@ -25,32 +25,19 @@ import seaborn as sns
 from joblib import Parallel, delayed
 from vaw_pipeline import (FIXED_RF, N_BOOT_COUNTRY, N_PERMUTATIONS,
                           N_REPEATS, N_REPEATS_NESTED, PROCESSED, RF_GRID,
-                          SEED, TAB, XGB_GRID, phase_summary, save_fig)
+                          SEED, TAB, XGB_GRID, phase_summary, save_fig, clear_outputs, ordered_features, load_base_case)
 from cv import (leave_one_region_out, loocv_r2, make_model, nested_cv,
                 oof_r2, paired_country_bootstrap, repeated_oof_r2)
 
 sns.set_theme(style="whitegrid")
-np.random.seed(SEED)"""),
+np.random.seed(SEED)
+clear_outputs("06")"""),
 
 ("md", """## 6.1 Data and feature sets (loaded from feature_set.json - no typed lists)"""),
 
-("code", """df = pd.read_csv(PROCESSED / "model_table.csv")
-fs = json.load(open(PROCESSED / "feature_set.json"))
-GROUPS = {}
-for f, g in fs["groups"].items():
-    if f in fs["pruned"]:
-        GROUPS.setdefault(g, []).append(f)
-for g in GROUPS: GROUPS[g].sort()
-FEATS = [c for g in ["E", "R", "P", "J"] if g in GROUPS for c in GROUPS[g]]
-assert sorted(FEATS) == sorted(fs["pruned"]), \\
-    "feature list must come from feature_set.json"
-
-df = pd.concat([df, pd.get_dummies(df["Region"], prefix="reg", drop_first=True)],
-               axis=1)
-REG = [c for c in df.columns if c.startswith("reg_")]
-y = df["log_rape_rate"].values
+("code", """df, y, FEATS, REG, GROUPS, sets = load_base_case()
 print("N countries:", len(df), "| pruned features:", len(FEATS))
-for g, cols in GROUPS.items(): print(" ", g, cols)
+print("FEATS:", FEATS)
 print("region dummies:", REG)"""),
 
 ("md", """## 6.2 Model comparison (tuned models use true nested CV)"""),
@@ -158,15 +145,7 @@ print("5 largest-residual countries:",
 
 ("md", """## 6.4 THE HYPOTHESIS TEST: feature sets on identical folds, FIXED_RF (no per-subset tuning)"""),
 
-("code", """sets = {
-    "E": GROUPS["E"], "R": GROUPS["R"], "P": GROUPS["P"], "J": GROUPS["J"],
-    "cultural": GROUPS["R"] + GROUPS["P"] + GROUPS["J"],
-    "combined": FEATS,
-    "E+Region": GROUPS["E"] + REG,
-    "Region-only": REG,
-    "cultural+Region": GROUPS["R"] + GROUPS["P"] + GROUPS["J"] + REG,
-}
-res_hyp = {name: repeated_oof_r2("rf", df[cols].values, y, FIXED_RF)
+("code", """res_hyp = {name: repeated_oof_r2("rf", df[cols].values, y, FIXED_RF)
            for name, cols in sets.items()}
 hyp_rows = []
 for name, res in res_hyp.items():

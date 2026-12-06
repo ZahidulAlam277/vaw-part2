@@ -118,7 +118,8 @@ A("")
 A(hyp[hyp["set"].str.startswith("DELTA")]
   [["set", "R2_mean", "R2_p2.5", "R2_p97.5", "n_repeats"]]
   .rename(columns={"R2_mean": "delta_R2", "R2_p2.5": "ci_low",
-                   "R2_p97.5": "ci_high", "n_repeats": "n_boot"}))
+                   "R2_p97.5": "ci_high", "n_repeats": "n_boot"})
+  .to_markdown(index=False))
 A("")
 A(f"- This design **tests whether** cultural variables (R+P+J) add predictive "
   f"information beyond economic variables (E): delta R2 = "

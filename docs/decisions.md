@@ -39,3 +39,5 @@ Notebook code also appends entries programmatically via `vaw_pipeline.log_decisi
 - **NIR kept in main analysis, drop-NIR reported alongside** — why: NIR is a separate legal/recording jurisdiction within the UK; robustness variant 6 shows the effect of dropping it — decided: AFTER seeing the robustness plot (transparent about the timing)
 
 - **NIR kept in main analysis, drop-NIR reported alongside** — why: NIR is a separate legal/recording jurisdiction within the UK; robustness variant 6 shows the effect of dropping it — decided: AFTER seeing the robustness plot (transparent about the timing)
+
+- **NIR kept in main analysis, drop-NIR reported alongside** — why: NIR is a separate legal/recording jurisdiction within the UK; robustness variant 6 shows the effect of dropping it — decided: AFTER seeing the robustness plot (transparent about the timing)

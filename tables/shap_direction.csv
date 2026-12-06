@@ -1,14 +1,14 @@
 feature,group,spearman_value_vs_shap,p,effect
-e_q287,E,0.635,0.0,higher feature -> higher predicted log rate
-e_q288,E,0.892,0.0,higher feature -> higher predicted log rate
+e_q287,E,0.629,0.0,higher feature -> higher predicted log rate
+e_q288,E,0.891,0.0,higher feature -> higher predicted log rate
 e_q50,E,0.929,0.0,higher feature -> higher predicted log rate
-gini,E,0.871,0.0,higher feature -> higher predicted log rate
-log_gdp,E,0.398,0.0051,higher feature -> higher predicted log rate
+gini,E,0.87,0.0,higher feature -> higher predicted log rate
+log_gdp,E,0.404,0.0044,higher feature -> higher predicted log rate
 r_q164,R,-0.903,0.0,higher feature -> lower predicted log rate
 r_q173,R,-0.873,0.0,higher feature -> lower predicted log rate
 p_q189,P,-0.522,0.0001,higher feature -> lower predicted log rate
-p_q28,P,-0.352,0.0112,higher feature -> lower predicted log rate
+p_q28,P,-0.354,0.0108,higher feature -> lower predicted log rate
 p_q31,P,-0.955,0.0,higher feature -> lower predicted log rate
-p_q32,P,-0.6,0.0,higher feature -> lower predicted log rate
+p_q32,P,-0.61,0.0,higher feature -> lower predicted log rate
 j_q71,J,-0.909,0.0,higher feature -> lower predicted log rate
-trust_index,J,-0.925,0.0,higher feature -> lower predicted log rate
+trust_index,J,-0.919,0.0,higher feature -> lower predicted log rate

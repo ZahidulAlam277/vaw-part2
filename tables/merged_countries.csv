@@ -1,5 +1,5 @@
 iso,Country,Region,n_resp,n_years,missing_E_features
-AND,Andorra,Europe,1004,4,"log_gdp, gini"
+AND,Andorra,Europe,1004,4,"gini, log_gdp"
 ARG,Argentina,Americas,1003,9,none
 ARM,Armenia,Asia,1223,8,none
 BOL,Bolivia (Plurinational State of),Americas,2067,8,none
@@ -30,7 +30,7 @@ MMR,Myanmar,Asia,1200,7,none
 MNG,Mongolia,Asia,1638,9,none
 MYS,Malaysia,Asia,1313,5,none
 NIC,Nicaragua,Americas,1200,4,none
-NIR,United Kingdom (Northern Ireland),Europe,447,8,"log_gdp, gini, e_q287"
+NIR,United Kingdom (Northern Ireland),Europe,447,8,"e_q287, gini, log_gdp"
 NLD,Netherlands (Kingdom of the),Europe,2145,9,none
 NZL,New Zealand,Oceania,1057,8,gini
 PAK,Pakistan,Asia,1995,9,none
@@ -48,5 +48,5 @@ UKR,Ukraine,Europe,1289,4,none
 URY,Uruguay,Americas,1000,9,none
 USA,United States of America,Americas,2596,8,none
 UZB,Uzbekistan,Asia,1250,6,gini
-VEN,Venezuela (Bolivarian Republic of),Americas,1190,3,"log_gdp, gini"
+VEN,Venezuela (Bolivarian Republic of),Americas,1190,3,"gini, log_gdp"
 ZWE,Zimbabwe,Africa,1215,2,none

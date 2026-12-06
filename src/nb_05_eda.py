@@ -27,7 +27,9 @@ from vaw_pipeline import (ALPHA_MIN, FIXED_RF, IDX_COLS, INDEX_ITEMS, INTERIM,
                           MISS_MAX_FRAC, N_REPEATS_LOCO, PROCESSED, PRUNE_RHO,
                           TAB, VIF_MAX, VARIABLE_SPEC, feature_name,
                           groups_from_spec, log_decision, phase_summary,
-                          save_fig)
+                          save_fig,
+                          clear_outputs)
+clear_outputs("05")
 from cv import leave_one_country_out, oof_r2
 
 pd.set_option("display.width", 180)

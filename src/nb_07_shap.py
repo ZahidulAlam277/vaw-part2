@@ -22,21 +22,18 @@ import matplotlib.pyplot as plt
 import shap
 from scipy.stats import spearmanr
 from vaw_pipeline import (FIXED_RF, N_BOOT_SHAP, N_PERM_GROUP, PROCESSED,
-                          SEED, TAB, VARIABLE_SPEC, phase_summary, save_fig)
+                          SEED, TAB, VARIABLE_SPEC, phase_summary, save_fig, clear_outputs, ordered_features)
 from cv import make_model, oof_r2
 
-np.random.seed(SEED)"""),
+np.random.seed(SEED)
+clear_outputs("07")"""),
 
 ("md", """## 7.1 Load model config + features from json/tables (nothing typed here)"""),
 
 ("code", """df = pd.read_csv(PROCESSED / "model_table.csv")
 fs = json.load(open(PROCESSED / "feature_set.json"))
 best_cfg = json.load(open(TAB / "best_config.json"))
-GROUPS = {}
-for f, g in fs["groups"].items():
-    GROUPS.setdefault(g, []).append(f)
-for g in GROUPS: GROUPS[g].sort()
-FEATS = fs["pruned"]
+FEATS = ordered_features(fs, "pruned")
 y = df["log_rape_rate"].values
 X = df[FEATS].values.astype(float)
 print("pruned features:", FEATS)
@@ -181,7 +178,8 @@ print(f"baseline OOF R2 (fixed 5-fold) = {base_r2:.3f}")
 perm_rows = []
 rng2 = np.random.default_rng(SEED)
 for g in ["E", "R", "P", "J"]:
-    if g not in GROUPS: continue
+    # check if group has any features in FEATS
+    if g not in set(fs["groups"].values()): continue
     cols = [i for i, c in enumerate(FEATS) if fs["groups"][c] == g]
     r2s = []
     for _ in range(N_PERM_GROUP):

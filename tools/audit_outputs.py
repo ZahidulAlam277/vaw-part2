@@ -12,7 +12,7 @@ import shutil
 import fnmatch
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 FIGURES = ROOT / "figures"
 TABLES = ROOT / "tables"
 NOTEBOOKS = ROOT / "notebooks"
@@ -56,6 +56,7 @@ MANIFEST_PATTERNS = [
     ("tables", "shap_group_shares.csv", "07: SHAP group shares"),
     ("tables", "shap_grouped_permutation.csv", "07: grouped permutation importance"),
     ("tables", "shap_direction.csv", "07: SHAP direction table"),
+    ("tables", "spearman_vs_y.csv", "05: Spearman correlations vs Y"),
     ("tables", "robustness.csv", "08: robustness variants"),
     ("tables", "loco_influence.csv", "08: leave-one-country-out influence"),
     ("tables", "loro_cv.csv", "08: leave-one-region-out CV"),

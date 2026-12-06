@@ -8,9 +8,9 @@ _Takeaways computed from tables/*.csv._
 4. **figures/05_correlation_heatmap.png** - Feature-feature Spearman correlations (never Y) - basis of the pre-declared pruning rule.
 5. **figures/06_model_comparison.png** - rf_nested reaches OOF R2 = 0.346 vs dummy -0.041.
 6. **figures/06_pred_vs_actual.png** - Out-of-fold predictions track actual log rates; the largest residuals are labelled.
-7. **figures/06_hypothesis_test.png** - cultural - E delta R2 = -0.017 [-0.323, 0.22] on identical folds.
+7. **figures/06_hypothesis_test.png** - cultural - E delta R2 = -0.06 [-0.362, 0.17] on identical folds.
 8. **figures/06_permutation_test.png** - Observed R2 sits outside the 1000-shuffle null (p = 0.0010).
-9. **figures/07_shap_group_shares.png** - SHAP group shares with bootstrap CIs; P share = 42.8% (pruned) vs 61.0% (full, near-duplicates).
+9. **figures/07_shap_group_shares.png** - SHAP group shares with bootstrap CIs; P share = 42.7% (pruned) vs 60.9% (full, near-duplicates).
 10. **figures/07_shap_beeswarm.png** - What the model uses per country (in-sample explanations).
 11. **figures/08_robustness.png** - cultural beats E in 2 of 13 variants.
 12. **figures/08_loco_influence.png** - Leave-one-country-out influence; most influential: NIR, GRC, TJK.

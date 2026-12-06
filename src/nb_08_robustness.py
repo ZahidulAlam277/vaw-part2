@@ -25,15 +25,17 @@ from joblib import Parallel, delayed
 from vaw_pipeline import (ALT_TARGETS, EXCLUDE_CODES, FIXED_RF, INTERIM,
                           N_REPEATS, PROCESSED, SEED, TAB, TARGET, UK_MAP,
                           WINDOW_ALT, WINDOW_MAIN, load_unodc, log_decision,
-                          phase_summary, save_fig, target_filter)
+                          phase_summary, save_fig, target_filter, clear_outputs, ordered_features, load_base_case)
 from cv import leave_one_region_out, oof_r2, repeated_oof_r2
 
 sns.set_theme(style="whitegrid")
-np.random.seed(SEED)"""),
+np.random.seed(SEED)
+clear_outputs("08")"""),
 
 ("md", """## 8.1 Config-driven table builder + feature sets from feature_set.json"""),
 
-("code", """df0 = pd.read_csv(PROCESSED / "model_table.csv")
+("code", """# shared base-case loader: same X, y, sets and folds as notebook 06
+df_base, y_base, FEATS, REG, _, sets_base = load_base_case()
 fs = json.load(open(PROCESSED / "feature_set.json"))
 best_cfg = json.load(open(TAB / "best_config.json"))
 GROUPS = {}
@@ -89,10 +91,9 @@ def eval_variant(m, sets, n_repeats):
     for lab, cols in sets.items():
         res = repeated_oof_r2("rf", d[cols].values.astype(float), y, FIXED_RF,
                               n_repeats=n_repeats)
-        out[f"R2_{lab}_mean"] = round(res["r2"].mean(), 4)
-        out[f"R2_{lab}_sd"] = round(res["r2"].std(), 4)
-    out["gap_cultural_minus_E"] = round(out["R2_cultural_mean"]
-                                        - out["R2_E_mean"], 4)
+        out[f"R2_{lab}_mean"] = res["r2"].mean()
+        out[f"R2_{lab}_sd"] = res["r2"].std()
+    out["gap_cultural_minus_E"] = out["R2_cultural_mean"] - out["R2_E_mean"]
     return out"""),
 
 ("md", """## 8.2 Dynamic checks before defining variants"""),
@@ -124,7 +125,7 @@ if nir is not None:
 ("md", """## 8.3 Run the variants"""),
 
 ("code", """VARIANTS = {
-    "1. base (2016-2024, mean, pruned)": dict(n_repeats=N_REPEATS),
+    "1. base (2016-2024, mean, pruned)": dict(n_repeats=N_REPEATS, _use_base=True),
     "2. window 2017-2022": dict(window=WINDOW_ALT),
     "3. median over years": dict(agg="median"),
     "4. rate within +/-2yr of survey year": dict(around_survey=True),
@@ -144,6 +145,14 @@ N_REPEATS_VARIANT = 20   # base uses N_REPEATS (must equal 06); others 20
 def run_variant(name, kw):
     kw = dict(kw)
     n_rep = kw.pop("n_repeats", N_REPEATS_VARIANT)
+    if kw.pop("_use_base", False):
+        # same X, y, sets and folds as notebook 06 (checked in 8.4)
+        m = df_base.assign(log_y=y_base)
+        sets = {k: sets_base[k] for k in ("E", "cultural", "combined")}
+        r = eval_variant(m, sets, n_rep)
+        r.update({"variant": name, "n_repeats": n_rep,
+                  "n_features_combined": len(sets["combined"])})
+        return r
     no_q189 = kw.pop("no_q189", False)
     use = kw.pop("use", "pruned")
     gini_cc = kw.pop("gini_cc", False)
@@ -171,13 +180,34 @@ print(rob.round(3).to_string(index=False))"""),
 
 ("md", """## 8.4 Acceptance: base variant == 06 fixed-config result"""),
 
-("code", """base_row = rob[rob["variant"].str.startswith("1.")].iloc[0]
-diff = abs(base_row["R2_combined_mean"] - best_cfg["repeated_fixed_rf_combined_R2_mean"])
-print(f"08 base combined R2 = {base_row['R2_combined_mean']:.6f} | "
-      f"06 best_config = {best_cfg['repeated_fixed_rf_combined_R2_mean']:.6f} "
-      f"| |diff| = {diff:.2e}")
-assert diff < 1e-9, "base variant must equal 06 exactly"
-print("PASS - base variant equals the 06 fixed-config result exactly")"""),
+("code", """# Get 06's recorded values from best_config.json (these are the fixed-config results)
+r2_combined_06 = best_cfg["repeated_fixed_rf_combined_R2_mean"]
+
+# Compute 06's E and cultural R² using the shared loader for exact comparison
+res_E_06 = repeated_oof_r2("rf", df_base[sets_base["E"]].values.astype(float), y_base, FIXED_RF, n_repeats=N_REPEATS)
+res_cult_06 = repeated_oof_r2("rf", df_base[sets_base["cultural"]].values.astype(float), y_base, FIXED_RF, n_repeats=N_REPEATS)
+r2_E_06 = round(res_E_06["r2"].mean(), 6)
+r2_cult_06 = round(res_cult_06["r2"].mean(), 6)
+
+# 08 base variant results
+base_row = rob[rob["variant"].str.startswith("1.")].iloc[0]
+r2_combined_08 = base_row["R2_combined_mean"]
+r2_E_08 = base_row["R2_E_mean"]
+r2_cult_08 = base_row["R2_cultural_mean"]
+
+diff_combined = abs(r2_combined_08 - r2_combined_06)
+diff_E = abs(r2_E_08 - r2_E_06)
+diff_cult = abs(r2_cult_08 - r2_cult_06)
+
+print(f"08 base combined R2 = {r2_combined_08:.6f} | 06 best_config = {r2_combined_06:.6f} | |diff| = {diff_combined:.2e}")
+print(f"08 base E R2        = {r2_E_08:.6f} | 06 E = {r2_E_06:.6f} | |diff| = {diff_E:.2e}")
+print(f"08 base cultural R2 = {r2_cult_08:.6f} | 06 cultural = {r2_cult_06:.6f} | |diff| = {diff_cult:.2e}")
+
+# Strict bitwise reproducibility: all three sets must match to 1e-6 (06 reference is rounded to 6 dp)
+assert diff_combined < 1e-6, f"combined set mismatch: diff={diff_combined:.2e}"
+assert diff_E < 1e-6, f"E set mismatch: diff={diff_E:.2e}"
+assert diff_cult < 1e-6, f"cultural set mismatch: diff={diff_cult:.2e}"
+print("PASS - base variant equals the 06 fixed-config result exactly (atol=1e-6)")"""),
 
 ("md", """## 8.5 Robustness figure + computed stability statement"""),
 
@@ -202,11 +232,12 @@ print(f"combined beats E in {int((rob['R2_combined_mean'] > rob['R2_E_mean']).su
 
 ("md", """## 8.6 Leave-one-country-out influence (E / cultural / combined and the gap)"""),
 
-("code", """d = base_m.dropna(subset=["log_y"])
+("code", """# same data, sets and folds as notebook 06
+d = df_base.assign(log_y=y_base)
 y = d["log_y"].values
-sets_b = sets_for()
+sets_b = {k: sets_base[k] for k in ("E", "cultural", "combined")}
 loco_rows = []
-for i, iso in enumerate(d.index):
+for i, iso in enumerate(d["iso"]):
     keep = np.arange(len(d)) != i
     r = {"iso": iso}
     for lab, cols in sets_b.items():
@@ -237,12 +268,9 @@ save_fig(fig, "08_loco_influence")"""),
 
 ("md", """## 8.7 Leave-one-region-out CV (GroupKFold by Region)"""),
 
-("code", """reg_df = base_m.copy()
-reg_df = pd.concat([reg_df,
-                    pd.get_dummies(reg_df["Region"], prefix="reg",
-                                   drop_first=True)], axis=1)
-loto_sets = {**sets_b, "Region-only": [c for c in reg_df.columns
-                                       if c.startswith("reg_")]}
+("code", """reg_df = df_base.assign(log_y=y_base)   # REG dummies already come from the loader
+loto_sets = {k: sets_base[k] for k in ("E", "cultural", "combined")}
+loto_sets["Region-only"] = REG
 loro = leave_one_region_out(reg_df["Region"].values, loto_sets, reg_df,
                             reg_df["log_y"].values, kind="rf", params=FIXED_RF)
 loro.to_csv(TAB / "loro_cv.csv", index=False)

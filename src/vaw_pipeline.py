@@ -124,3 +124,40 @@ def clear_outputs(prefix: str):
     for p in FIG.glob(f"{prefix}_*.png"):
         p.unlink()
     print(f"cleared {len(list(FIG.glob(f'{prefix}_*.png')))} stale figures for {prefix}")
+
+
+def load_base_case():
+    """
+    Single source of truth for the base-case X, y, feature sets, and region dummies.
+    Used by both notebook 06 (modeling) and notebook 08 (robustness base variant)
+    so they produce bitwise-identical results.
+    Returns: df, y, FEATS, REG, GROUPS, sets_dict
+    """
+    import json
+    df = pd.read_csv(PROCESSED / "model_table.csv")
+    fs = json.load(open(PROCESSED / "feature_set.json"))
+    FEATS = ordered_features(fs, "pruned")
+    df = pd.concat([df, pd.get_dummies(df["Region"], prefix="reg", drop_first=True)],
+                   axis=1)
+    REG = [c for c in df.columns if c.startswith("reg_")]
+    y = df["log_rape_rate"].values
+
+    GROUPS = {}
+    for f, g in fs["groups"].items():
+        if f in fs["pruned"]:
+            GROUPS.setdefault(g, []).append(f)
+    for g in GROUPS:
+        GROUPS[g].sort()
+
+    sets_dict = {
+        "E": GROUPS["E"],
+        "R": GROUPS["R"],
+        "P": GROUPS["P"],
+        "J": GROUPS["J"],
+        "cultural": GROUPS["R"] + GROUPS["P"] + GROUPS["J"],
+        "combined": FEATS,
+        "E+Region": GROUPS["E"] + REG,
+        "Region-only": REG,
+        "cultural+Region": GROUPS["R"] + GROUPS["P"] + GROUPS["J"] + REG,
+    }
+    return df, y, FEATS, REG, GROUPS, sets_dict

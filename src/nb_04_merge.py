@@ -5,9 +5,8 @@ from build_nb import build
 cells = [
 ("md", """# 04 — Merge UNODC × WVS
 **Phase 4.** Inner join on ISO3, report N and the dropped countries on each side
-(derived from the data), data-flow figure, save `data/processed/model_table.csv`,
-`tables/merged_countries.csv` and `tables/dropped_countries.csv`. Expect N close
-to the config expectation."""),
+(derived from the data), data-flow figure, save `data/processed/model_table.csv`
+and `tables/merged_countries.csv`. Expect N close to the config expectation."""),
 
 ("code", """import sys, pathlib
 for p in (pathlib.Path.cwd(), pathlib.Path.cwd().parent):
@@ -17,7 +16,9 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from vaw_pipeline import (E_FEATS, EXPECTED, FIG, INTERIM, PROCESSED, TAB,
-                          check_soft, phase_summary, save_fig)
+                          check_soft, phase_summary, save_fig,
+                          clear_outputs)
+clear_outputs("04")
 
 pd.set_option("display.width", 160)"""),
 
@@ -41,15 +42,7 @@ print(f"in UNODC but not WVS ({len(only_unodc)}):", only_unodc)
 print(f"\\nin WVS but no rape rate ({len(only_wvs)}):", only_wvs)
 print("\\nNOTE: the WVS-only countries are exactly those without a usable"
       " recorded rape rate - the sample skews away from the regions they sit in;"
-      " stated as a limitation in docs/results_summary.md")
-
-# which countries each side lost, for 09's limitations (never typed there)
-dropped = pd.DataFrame(
-    [{"side": side, "iso": iso} for side, isos in
-     [("UNODC only (no WVS attitudes)", only_unodc),
-      ("WVS only (no recorded rate)", only_wvs)] for iso in isos])
-dropped.to_csv(TAB / "dropped_countries.csv", index=False)
-print(f"saved tables/dropped_countries.csv ({len(dropped)} rows)")"""),
+      " stated as a limitation in docs/results_summary.md")"""),
 
 ("md", """## 4.3 Data-flow figure (N filled in)"""),
 

@@ -32,7 +32,7 @@
  },
  "seed": 42,
  "n_repeats": 50,
- "repeated_fixed_rf_combined_R2_mean": 0.375576,
+ "repeated_fixed_rf_combined_R2_mean": 0.378492,
  "permutation_p": 0.000999000999000999,
- "loocv_R2_fixed_rf": 0.4102
+ "loocv_R2_fixed_rf": 0.4559
 }
