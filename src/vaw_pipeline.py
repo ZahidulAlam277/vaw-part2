@@ -112,10 +112,14 @@ def check_soft(label, ok, detail=""):
 
 
 def log_decision(what: str, why: str, when: str):
-    """Append one methodological decision to docs/decisions.md."""
-    line = f"\n- **{what}** — why: {why} — decided: {when}\n"
-    with open(DOCS / "decisions.md", "a", encoding="utf-8") as f:
-        f.write(line)
+    """Append one methodological decision to docs/decisions.md, once per exact text."""
+    path = DOCS / "decisions.md"
+    entry = f"- **{what}** — why: {why} — decided: {when}"
+    if path.exists() and entry in path.read_text(encoding="utf-8"):
+        print("already logged:", what)
+        return
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(f"\n{entry}\n")
     print("logged decision:", what)
 
 

@@ -30,14 +30,4 @@ Notebook code also appends entries programmatically via `vaw_pipeline.log_decisi
 
 - **Q32 direction: keep agree=patriarchal (5-x)** — why: correlation of the 5-x recode with the mean of Q28/Q29/Q30/Q31/Q33 is 0.230 (negative would mean the recode loads against the other P items) — decided: before seeing any model results (item-correlation check only)
 
-- **Q32 direction: keep agree=patriarchal (5-x)** — why: correlation of the 5-x recode with the mean of Q28/Q29/Q30/Q31/Q33 is 0.230 (negative would mean the recode loads against the other P items) — decided: before seeing any model results (item-correlation check only)
-
-- **Q32 direction: keep agree=patriarchal (5-x)** — why: correlation of the 5-x recode with the mean of Q28/Q29/Q30/Q31/Q33 is 0.230 (negative would mean the recode loads against the other P items) — decided: before seeing any model results (item-correlation check only)
-
-- **Q32 direction: keep agree=patriarchal (5-x)** — why: correlation of the 5-x recode with the mean of Q28/Q29/Q30/Q31/Q33 is 0.230 (negative would mean the recode loads against the other P items) — decided: before seeing any model results (item-correlation check only)
-
-- **NIR kept in main analysis, drop-NIR reported alongside** — why: NIR is a separate legal/recording jurisdiction within the UK; robustness variant 6 shows the effect of dropping it — decided: AFTER seeing the robustness plot (transparent about the timing)
-
-- **NIR kept in main analysis, drop-NIR reported alongside** — why: NIR is a separate legal/recording jurisdiction within the UK; robustness variant 6 shows the effect of dropping it — decided: AFTER seeing the robustness plot (transparent about the timing)
-
 - **NIR kept in main analysis, drop-NIR reported alongside** — why: NIR is a separate legal/recording jurisdiction within the UK; robustness variant 6 shows the effect of dropping it — decided: AFTER seeing the robustness plot (transparent about the timing)

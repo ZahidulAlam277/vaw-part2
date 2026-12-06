@@ -1,24 +1,25 @@
 # Graph Report - Fahad project  (2026-12-07)
 
 ## Corpus Check
-- 30 files · ~19,984 words
+- 30 files · ~19,829 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 25 file(s) not represented in the graph (top: .csv 15, .ipynb 9, (none) 1)
 - WARNING: 25 of 84 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 190 nodes · 275 edges · 15 communities (11 shown, 4 thin omitted)
+- 191 nodes · 270 edges · 16 communities (10 shown, 6 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3b1e4d7c`
+- Built from commit: `2624d030`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - cv.py
 - vaw_pipeline.py
+- log_decision
 - test_pipeline.py
 - sys
 - config.py
@@ -36,9 +37,9 @@
 ## God Nodes (most connected - your core abstractions)
 1. `build()` - 12 edges
 2. `Project CLAUDE.md` - 9 edges
-3. `PROJECT_STATE.md - live tracker (UPDATE IN PLACE after each task; never delete sections; keep under 150 lines)` - 8 edges
+3. `make_model()` - 8 edges
 4. `Results summary (Part 2)` - 8 edges
-5. `make_model()` - 8 edges
+5. `PROJECT_STATE.md - live tracker (UPDATE IN PLACE after each task; never delete sections; keep under 150 lines)` - 8 edges
 6. `Assumptions — WVS Wave 7 wording and recode directions (VERIFIED)` - 7 edges
 7. `paired_country_bootstrap()` - 6 edges
 8. `repeated_oof_r2()` - 6 edges
@@ -52,35 +53,31 @@
   docs/PROJECT_STATE.md → src/cv.py
 - `Methodological decisions log (Part 2)` --references--> `log_decision()`  [INFERRED]
   docs/decisions.md → src/vaw_pipeline.py
-- `test_q173_nan_preserved()` --calls--> `weighted_mean_df()`  [INFERRED]
-  tests/test_pipeline.py → src/vaw_pipeline.py
 - `test_uk_mapping()` --calls--> `load_unodc()`  [INFERRED]
+  tests/test_pipeline.py → src/vaw_pipeline.py
+- `test_uk_mapping()` --calls--> `target_filter()`  [INFERRED]
   tests/test_pipeline.py → src/vaw_pipeline.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (15 total, 4 thin omitted)
+## Communities (16 total, 6 thin omitted)
 
 ### Community 0 - "cv.py"
-Cohesion: 0.08
+Cohesion: 0.07
 Nodes (14): 4. TODO (ordered; tick when done and move to change log), 6. Open questions, boot_counts(), boot_r2_draws(), ci95(), leave_one_country_out(), one(), leave_one_region_out() (+6 more)
 
 ### Community 1 - "vaw_pipeline.py"
 Cohesion: 0.07
-Nodes (18): clean_axes(), palette(), save_fig(), alpha_if_dropped(), check_soft(), clear_outputs(), cronbach_alpha(), item_total_corr() (+10 more)
+Nodes (17): clean_axes(), palette(), save_fig(), alpha_if_dropped(), check_soft(), clear_outputs(), cronbach_alpha(), item_total_corr() (+9 more)
 
 ### Community 3 - "test_pipeline.py"
-Cohesion: 0.17
-Nodes (5): feature_set(), model_table(), test_base_variant_equals_06(), test_q173_nan_preserved(), wvs_features()
+Cohesion: 0.12
+Nodes (6): weighted_mean_df(), feature_set(), model_table(), test_base_variant_equals_06(), test_q173_nan_preserved(), wvs_features()
 
 ### Community 4 - "sys"
 Cohesion: 0.21
 Nodes (4): build(), main(), resolve(), text_outputs()
-
-### Community 5 - "config.py"
-Cohesion: 0.18
-Nodes (4): Methodological decisions log (Part 2), feature_name(), groups_from_spec(), log_decision()
 
 ### Community 6 - "audit_outputs.py"
 Cohesion: 0.23
@@ -107,7 +104,7 @@ Cohesion: 0.40
 Nodes (4): AI-Driven Predictive Modeling of Violence Against Women — Part 2, Key label, Layout, Run order
 
 ## Knowledge Gaps
-- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -115,8 +112,10 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `PROJECT_STATE.md - live tracker (UPDATE IN PLACE after each task; never delete sections; keep under 150 lines)` connect `PROJECT_STATE.md - live tracker (UPDATE IN PLACE after each task; never delete sections; keep under 150 lines)` to `cv.py`?**
   _High betweenness centrality (0.049) - this node is a cross-community bridge._
 - **Should `cv.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.07557354925775979 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07435897435897436 - nodes in this community are weakly interconnected._
 - **Why does `4. TODO (ordered; tick when done and move to change log)` connect `cv.py` to `PROJECT_STATE.md - live tracker (UPDATE IN PLACE after each task; never delete sections; keep under 150 lines)`?**
   _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `vaw_pipeline.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06852497096399536 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07179487179487179 - nodes in this community are weakly interconnected._
+- **Should `test_pipeline.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.12418300653594772 - nodes in this community are weakly interconnected._

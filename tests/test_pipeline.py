@@ -97,3 +97,12 @@ def test_feature_set_structure(feature_set):
     assert all(g in ("E", "R", "P", "J")
                for g in feature_set["groups"].values())
     assert "p_q189" in feature_set["pruned"]  # pre-declared: Q189 always kept
+
+
+def test_log_decision_is_idempotent(tmp_path, monkeypatch):
+    import vaw_pipeline
+    monkeypatch.setattr(vaw_pipeline, "DOCS", tmp_path)
+    for _ in range(3):
+        vaw_pipeline.log_decision("X", "why", "when")
+    text = (tmp_path / "decisions.md").read_text(encoding="utf-8")
+    assert text.count("- **X** — why: why — decided: when") == 1
